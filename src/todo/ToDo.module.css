@@ -1,0 +1,134 @@
+.todoPage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 1200px;
+    gap: 30px;
+}
+
+.todoList {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+}
+
+.completedList {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+}
+
+.todoList,
+.completedList {
+    background-color: #e9dddd;
+    border-radius: 10px;
+    list-style: none;
+    padding: 50px 40px;
+    margin: 0;
+    min-height: 100px;
+}
+
+.todoListItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 16px 25px;
+    margin-bottom: 10px;
+    border: 1px solid #000;
+    border-radius: 5px;
+    background-color: #ea5252;
+    cursor: move;
+}
+
+.itemText {
+    font-family: 'Roboto', sans-serif;
+    font-size: 26px;
+    text-align: left;
+    margin: 0;
+    display: inline-block;
+    width: 380px;
+}
+
+.todoListItem textarea {
+    outline: none;
+    /* resize: none; */
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 26px;
+    padding: 10px;
+    margin: 0;
+    width: 320px;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.completedListItem {
+    position: relative;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #000;
+    border-radius: 5px;
+    background-color: #52ea8c;
+    cursor: move;
+}
+
+.deleteIcon {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    cursor: pointer;
+    width: 26px;
+    height: 26px;
+    display: none;
+}
+.completedListItem:hover .deleteIcon,
+.todoListItem:hover .deleteIcon {
+    display: block;
+}
+
+.todoForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+}
+
+.todoForm textarea {
+    outline: none;
+    resize: none;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+}
+
+.todoForm button {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+}
+
+.saveButton,
+.cancelButton,
+.editButton {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+    height: 30px;
+    width: 66px;
+    box-sizing: border-box;
+    margin-left: 10px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    padding: 0;
+    align-self: flex-end
+}
+
+.cancelButton {
+    background-color: #f9e748;
+}
+
+.editInput {
+    font-family: 'Roboto', sans-serif;
+    font-size: 26px;
+}
