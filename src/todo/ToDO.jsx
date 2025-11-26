@@ -33,24 +33,28 @@ export default function ToDO() {
         }
     }
 
-    const onDragStart = (e, taskId) => {
+    const onDragStart = (e, taskId, sourceColumn) => {
         e.dataTransfer.setData('text/plain', taskId);
-        // e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/source-column', sourceColumn);
     }
 
     const onDragOver = (e) => {
         e.preventDefault();
-        // e.dataTransfer.dropEffect = 'move';
     }
 
-    const onDrop = (e) => {
+    const onDrop = (e, targetColumn) => {
+        e.preventDefault();
+        const sourceColumn = e.dataTransfer.getData('text/source-column');
+        if (!sourceColumn || sourceColumn === targetColumn) {
+            return;
+        }
         moveTask(e.dataTransfer.getData('text/plain'));
         console.log(completedTasks);
     }
 
     return (
         <div className={styles.todoPage}>
-            <ul className={styles.todoList} onDragOver={onDragOver} onDrop={onDrop}>
+            <ul className={styles.todoList} onDragOver={onDragOver} onDrop={(e) => onDrop(e, 'tasks')}>
                 {tasks.sort((a, b) => a.createdAt - b.createdAt).map((item) => {
                     return(
                         editTaskId === item.id ? (
@@ -66,7 +70,7 @@ export default function ToDO() {
                                 }} className={styles.cancelButton}>Cancel</button>
                             </li>
                         ) : (<li key={item.id} className={styles.todoListItem} 
-                            onDragStart={(e) => onDragStart(e, item.id)} draggable={true}>
+                            onDragStart={(e) => onDragStart(e, item.id, 'tasks')} draggable={true}>
                             <p className={styles.itemText}>{item.task}</p>
                             <svg className={styles.deleteIcon} onClick={() => removeTask(item.id)} width="683" height="683" viewBox="0 0 683 683" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M319.066 29.3333C234.8 35.8666 156 76 102.4 140C50.6665 201.733 24.1331 281.733 29.3331 360.267C33.9998 
@@ -94,11 +98,11 @@ export default function ToDO() {
                     )
                 })}
             </ul>
-            <ul className={styles.completedList} onDragOver={onDragOver} onDrop={onDrop}>
+            <ul className={styles.completedList} onDragOver={onDragOver} onDrop={(e) => onDrop(e, 'completed')}>
                 {completedTasks.map((item) => {
                     return(
                         <li key={item.id} className={styles.completedListItem} 
-                            onDragStart={(e) => onDragStart(e, item.id)} draggable={true}>
+                            onDragStart={(e) => onDragStart(e, item.id, 'completed')} draggable={true}>
                             <p className={styles.itemText}>{item.task}</p>
                             <svg className={styles.deleteIcon} onClick={() => removeTask(item.id)} width="683" height="683" viewBox="0 0 683 683" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M319.066 29.3333C234.8 35.8666 156 76 102.4 140C50.6665 201.733 24.1331 281.733 29.3331 360.267C33.9998 
